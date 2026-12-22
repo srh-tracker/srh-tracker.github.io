@@ -17,18 +17,21 @@ const today = new Date(now).toISOString().slice(0, 10);
 if (state.day !== today) { state.day = today; state.hits = 0; }
 const limit = Number(DAILY_LIMIT);
 // release the budget through the day (UTC) so the evening is not left with nothing
-const allowed = Math.min(limit, Math.ceil(limit * (now % 864e5) / 864e5) + 8);
+const allowed = Math.min(limit, Math.ceil(limit * (now % 864e5) / 864e5) + 25);
+// squads and scorecards cost 10 credits each on the free plan
+const cost = path => /^match_(squad|scorecard)$/.test(path) ? 10 : 1;
+let blocked = false;
 
 async function api(path, params = {}) {
-  if (state.hits >= allowed) return null;
-  state.hits++;
+  if (blocked || state.hits + cost(path) > allowed) return null;
+  state.hits += cost(path);
   const url = `${API_BASE}/${path}?` + new URLSearchParams({ apikey: CRICKET_API_KEY, offset: 0, ...params });
   try {
     const body = await (await fetch(url, { signal: AbortSignal.timeout(15000) })).json();
     if (body.status !== 'success') throw new Error(body.reason ?? 'request failed');
     if (body.info?.hitsToday) state.hits = Math.max(state.hits, body.info.hitsToday);
     return body.data;
-  } catch (e) { console.error(path, e.message); return null; }
+  } catch (e) { console.error(path, e.message); if (/limit|block/i.test(e.message)) blocked = true; return null; }
 }
 const merge = list => { for (const m of list ?? []) state.matches[m.id] = { ...state.matches[m.id], ...m }; };
 
@@ -46,7 +49,7 @@ const isLive = m => m.matchStarted && !m.matchEnded;
 const need = Object.values(state.matches)
   .filter(m => m.hasSquad && (isLive(m) || (startMs(m) > now && startMs(m) - now < 36 * 3600e3)) && !state.squads[m.id]?.ids.length && now - (state.squads[m.id]?.at ?? 0) > 12 * 3600e3)
   .sort((a, b) => isLive(b) - isLive(a) || startMs(a) - startMs(b));
-for (const m of need.slice(0, 3)) {
+for (const m of need.slice(0, 1)) {
   const d = await api('match_squad', { id: m.id });
   if (d) state.squads[m.id] = { at: now, ids: squadIds(d, idx) };
 }
@@ -61,10 +64,12 @@ const due = mine.filter(m => isLive(m) || (m.matchEnded && m.cardAt && !m.final)
 // finished matches that were never seen live, newest first; give up after two tries
 const missed = mine.filter(m => m.matchEnded && !m.cardAt && !m.id.startsWith('seed-') && (m.cardTries ?? 0) < 2)
   .sort((a, b) => startMs(b) - startMs(a));
-for (const m of [...due.slice(0, 2), ...missed.slice(0, 8)]) {
+// one live scorecard, or else one missed one while at least 20 credits stay free for scores
+const next = due[0] ?? (state.hits + 30 <= allowed ? missed[0] : undefined);
+for (const m of next ? [next] : []) {
   const before = state.hits;
   const d = await api('match_scorecard', { id: m.id });
-  if (state.hits > before && !m.cardAt) m.cardTries = (m.cardTries ?? 0) + 1;
+  if (state.hits > before && !blocked && !m.cardAt) m.cardTries = (m.cardTries ?? 0) + 1;
   if (!d) continue;
   cards[m.id] = d; m.cardAt = now; if (m.matchEnded) m.final = true;
   form(d, m, idx, state.form);

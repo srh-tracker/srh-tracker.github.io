@@ -24,7 +24,7 @@ const fake = http.createServer(async (req, res) => {
 }).listen(4600);
 const dir = await mkdtemp(tmpdir() + '/srh-');
 await writeFile(dir + '/fixtures.json', '[]');
-const env = { ...process.env, CRICKET_API_KEY: 'secret-test-key', NTFY_PREFIX: 'srh-test', API_BASE: 'http://localhost:4600', NTFY_BASE: 'http://localhost:4600', STATE_FILE: dir + '/state.json', OUT: dir + '/dist', FIXTURES_FILE: dir + '/fixtures.json' };
+const env = { ...process.env, CRICKET_API_KEY: 'secret-test-key', NTFY_PREFIX: 'srh-test', DAILY_LIMIT: '1000', API_BASE: 'http://localhost:4600', NTFY_BASE: 'http://localhost:4600', STATE_FILE: dir + '/state.json', OUT: dir + '/dist', FIXTURES_FILE: dir + '/fixtures.json' };
 try {
   await run('node', ['build.js'], { env });
   const data = JSON.parse(await readFile(dir + '/dist/data.json'));
