@@ -1,0 +1,87 @@
+// One update run: read the feed, send ntfy alerts, write the site into dist/.
+import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
+import { indexSquad, squadIds, events, form, startMs } from './lib.js';
+
+const { CRICKET_API_KEY, NTFY_PREFIX = '', API_BASE = 'https://api.cricapi.com/v1', NTFY_BASE = 'https://ntfy.sh',
+  STATE_FILE = 'state.json', OUT = 'dist', DAILY_LIMIT = '100' } = process.env;
+if (!CRICKET_API_KEY) throw new Error('Set the CRICKET_API_KEY secret');
+
+const squad = JSON.parse(await readFile('squad.json'));
+const idx = indexSquad(squad);
+let state = { matches: {}, squads: {}, seen: {}, form: {}, day: '', hits: 0, currentAt: 0, listedAt: 0, updatedAt: 0 };
+try { state = { ...state, ...JSON.parse(await readFile(STATE_FILE)) }; } catch (e) { if (e.code !== 'ENOENT') throw e; }
+
+const now = Date.now();
+const today = new Date(now).toISOString().slice(0, 10);
+if (state.day !== today) { state.day = today; state.hits = 0; }
+const limit = Number(DAILY_LIMIT);
+// release the budget through the day (UTC) so the evening is not left with nothing
+const allowed = Math.min(limit, Math.ceil(limit * (now % 864e5) / 864e5) + 8);
+
+async function api(path, params = {}) {
+  if (state.hits >= allowed) return null;
+  state.hits++;
+  const url = `${API_BASE}/${path}?` + new URLSearchParams({ apikey: CRICKET_API_KEY, offset: 0, ...params });
+  try {
+    const body = await (await fetch(url, { signal: AbortSignal.timeout(15000) })).json();
+    if (body.status !== 'success') throw new Error(body.reason ?? 'request failed');
+    if (body.info?.hitsToday) state.hits = Math.max(state.hits, body.info.hitsToday);
+    return body.data;
+  } catch (e) { console.error(path, e.message); return null; }
+}
+const merge = list => { for (const m of list ?? []) state.matches[m.id] = { ...state.matches[m.id], ...m }; };
+
+if (now - state.currentAt >= 45 * 60e3) { const d = await api('currentMatches'); if (d) { merge(d); state.currentAt = now; } }
+if (now - state.listedAt >= 24 * 3600e3) {
+  const pages = [await api('matches'), await api('matches', { offset: 25 })];
+  pages.forEach(merge);
+  if (pages[0]) state.listedAt = now;
+}
+
+const isLive = m => m.matchStarted && !m.matchEnded;
+// squads: live matches first, then the soonest; a few per run
+const need = Object.values(state.matches)
+  .filter(m => (isLive(m) || (startMs(m) > now && startMs(m) - now < 36 * 3600e3)) && !state.squads[m.id]?.ids.length && now - (state.squads[m.id]?.at ?? 0) > 12 * 3600e3)
+  .sort((a, b) => isLive(b) - isLive(a) || startMs(a) - startMs(b));
+for (const m of need.slice(0, 3)) {
+  const d = await api('match_squad', { id: m.id });
+  if (d) state.squads[m.id] = { at: now, ids: squadIds(d, idx) };
+}
+for (const m of Object.values(state.matches)) m.players = state.squads[m.id]?.ids ?? [];
+const mine = Object.values(state.matches).filter(m => m.players.length);
+
+// scorecards: the live match checked longest ago, two per run
+const cards = {};
+const due = mine.filter(m => isLive(m) || (m.matchEnded && m.cardAt && !m.final)).sort((a, b) => (a.cardAt ?? 0) - (b.cardAt ?? 0));
+for (const m of due.slice(0, 2)) {
+  const d = await api('match_scorecard', { id: m.id });
+  if (!d) continue;
+  cards[m.id] = d; m.cardAt = now; if (m.matchEnded) m.final = true;
+  form(d, m, idx, state.form);
+}
+
+async function notify(a) {
+  console.log('alert', squad[a.player].name, '|', a.body);
+  if (!NTFY_PREFIX) return;
+  for (const topic of [`${NTFY_PREFIX}-p${a.player}`, `${NTFY_PREFIX}-all`]) {
+    try {
+      const r = await fetch(NTFY_BASE, { method: 'POST', signal: AbortSignal.timeout(10000),
+        body: JSON.stringify({ topic, title: `${squad[a.player].name}: ${a.title}`, message: a.body }) });
+      if (!r.ok) console.error('ntfy', r.status);
+    } catch (e) { console.error('ntfy', e.message); }
+  }
+}
+for (const m of mine) for (const a of events(m, cards[m.id], idx, state.seen, now)) await notify(a);
+
+for (const [id, m] of Object.entries(state.matches)) if (now - startMs(m) > 21 * 864e5) { delete state.matches[id]; delete state.squads[id]; }
+for (const [k, t] of Object.entries(state.seen)) if (now - t > 21 * 864e5) delete state.seen[k];
+state.updatedAt = now;
+await writeFile(STATE_FILE, JSON.stringify(state));
+await mkdir(OUT, { recursive: true });
+await cp('site', OUT, { recursive: true });
+await writeFile(`${OUT}/data.json`, JSON.stringify({
+  squad, form: state.form, updatedAt: state.updatedAt, topic: NTFY_PREFIX,
+  matches: mine.map(({ id, name, matchType, status, venue, dateTimeGMT, matchStarted, matchEnded, score, players }) =>
+    ({ id, name, matchType, status, venue, dateTimeGMT, matchStarted, matchEnded, score, players })),
+}));
+console.log(`done: ${mine.length} matches, ${state.hits}/${limit} hits today`);

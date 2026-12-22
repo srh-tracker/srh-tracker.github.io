@@ -1,0 +1,241 @@
+[
+ {
+  "id": 0,
+  "name": "Abhishek Sharma",
+  "role": "All-rounder",
+  "country": "India",
+  "price": 14,
+  "how": "Retained",
+  "aliases": []
+ },
+ {
+  "id": 1,
+  "name": "Abhilash Shetty",
+  "role": "Bowler",
+  "country": "India",
+  "price": 0.3,
+  "how": "Auction",
+  "aliases": []
+ },
+ {
+  "id": 2,
+  "name": "Abishek Porel",
+  "role": "Wicketkeeper",
+  "country": "India",
+  "price": 3,
+  "how": "Auction",
+  "aliases": [
+   "Abhishek Porel"
+  ]
+ },
+ {
+  "id": 3,
+  "name": "Aniket Verma",
+  "role": "Batter",
+  "country": "India",
+  "price": 0.3,
+  "how": "Retained",
+  "aliases": []
+ },
+ {
+  "id": 4,
+  "name": "Bailapudi Yeswanth",
+  "role": "Bowler",
+  "country": "India",
+  "price": 15.25,
+  "how": "Auction",
+  "aliases": [
+   "B Yeswanth"
+  ]
+ },
+ {
+  "id": 5,
+  "name": "Brydon Carse",
+  "role": "Bowler",
+  "country": "England",
+  "price": 1,
+  "how": "Retained",
+  "aliases": []
+ },
+ {
+  "id": 6,
+  "name": "Eshan Malinga",
+  "role": "Bowler",
+  "country": "Sri Lanka",
+  "price": 1.2,
+  "how": "Retained",
+  "aliases": []
+ },
+ {
+  "id": 7,
+  "name": "Harsh Dubey",
+  "role": "All-rounder",
+  "country": "India",
+  "price": 0.3,
+  "how": "Retained",
+  "aliases": []
+ },
+ {
+  "id": 8,
+  "name": "Heinrich Klaasen",
+  "role": "Wicketkeeper",
+  "country": "South Africa",
+  "price": 23,
+  "how": "Retained",
+  "aliases": []
+ },
+ {
+  "id": 9,
+  "name": "Ishan Kishan",
+  "role": "Wicketkeeper",
+  "country": "India",
+  "price": 11.25,
+  "how": "Retained",
+  "aliases": []
+ },
+ {
+  "id": 10,
+  "name": "Khaleel Ahmed",
+  "role": "Bowler",
+  "country": "India",
+  "price": 4.8,
+  "how": "Trade",
+  "aliases": []
+ },
+ {
+  "id": 11,
+  "name": "Krains Fuletra",
+  "role": "Bowler",
+  "country": "India",
+  "price": 0.3,
+  "how": "Retained",
+  "aliases": [
+   "Krains Fuletra"
+  ]
+ },
+ {
+  "id": 12,
+  "name": "Nathan Ellis",
+  "role": "Bowler",
+  "country": "Australia",
+  "price": 2,
+  "how": "Trade",
+  "aliases": []
+ },
+ {
+  "id": 13,
+  "name": "Nitish Kumar Reddy",
+  "role": "All-rounder",
+  "country": "India",
+  "price": 6,
+  "how": "Retained",
+  "aliases": [
+   "Nitish Reddy"
+  ]
+ },
+ {
+  "id": 14,
+  "name": "Pat Cummins",
+  "role": "Bowler",
+  "country": "Australia",
+  "price": 18,
+  "how": "Retained",
+  "aliases": []
+ },
+ {
+  "id": 15,
+  "name": "Praful Hinge",
+  "role": "Bowler",
+  "country": "India",
+  "price": 0.3,
+  "how": "Retained",
+  "aliases": []
+ },
+ {
+  "id": 16,
+  "name": "Rachin Ravindra",
+  "role": "All-rounder",
+  "country": "New Zealand",
+  "price": 2,
+  "how": "Auction",
+  "aliases": []
+ },
+ {
+  "id": 17,
+  "name": "Ravi Singh",
+  "role": "Wicketkeeper",
+  "country": "India",
+  "price": 3.2,
+  "how": "Auction",
+  "aliases": []
+ },
+ {
+  "id": 18,
+  "name": "Sakib Hussain",
+  "role": "Bowler",
+  "country": "India",
+  "price": 0.3,
+  "how": "Retained",
+  "aliases": []
+ },
+ {
+  "id": 19,
+  "name": "Salil Arora",
+  "role": "Wicketkeeper",
+  "country": "India",
+  "price": 1.5,
+  "how": "Retained",
+  "aliases": []
+ },
+ {
+  "id": 20,
+  "name": "Shai Hope",
+  "role": "Wicketkeeper",
+  "country": "West Indies",
+  "price": 3.8,
+  "how": "Auction",
+  "aliases": []
+ },
+ {
+  "id": 21,
+  "name": "Shimron Hetmyer",
+  "role": "Batter",
+  "country": "West Indies",
+  "price": 2,
+  "how": "Auction",
+  "aliases": []
+ },
+ {
+  "id": 22,
+  "name": "Shivang Kumar",
+  "role": "All-rounder",
+  "country": "India",
+  "price": 0.3,
+  "how": "Retained",
+  "aliases": []
+ },
+ {
+  "id": 23,
+  "name": "Smaran Ravichandran",
+  "role": "Batter",
+  "country": "India",
+  "price": 0.3,
+  "how": "Retained",
+  "aliases": [
+   "R Smaran",
+   "Ravichandran Smaran",
+   "Smaran R"
+  ]
+ },
+ {
+  "id": 24,
+  "name": "T Natarajan",
+  "role": "Bowler",
+  "country": "India",
+  "price": 5,
+  "how": "Trade",
+  "aliases": [
+   "Thangarasu Natarajan"
+  ]
+ }
+]
