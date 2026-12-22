@@ -1,9 +1,9 @@
 // One update run: read the feed, send ntfy alerts, write the site into dist/.
 import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
-import { indexSquad, squadIds, events, form, startMs, teamIds, withFixtures } from './lib.js';
+import { indexSquad, squadIds, events, form, norm, startMs, teamIds, withFixtures } from './lib.js';
 
 const { CRICKET_API_KEY, NTFY_PREFIX = '', API_BASE = 'https://api.cricapi.com/v1', NTFY_BASE = 'https://ntfy.sh',
-  STATE_FILE = 'state.json', FIXTURES_FILE = 'fixtures.json', OUT = 'dist', DAILY_LIMIT = '100' } = process.env;
+  STATE_FILE = 'state.json', FIXTURES_FILE = 'fixtures.json', SEED_FILE = 'form_seed.json', OUT = 'dist', DAILY_LIMIT = '100' } = process.env;
 if (!CRICKET_API_KEY) throw new Error('Set the CRICKET_API_KEY secret');
 
 const squad = JSON.parse(await readFile('squad.json'));
@@ -94,8 +94,15 @@ state.updatedAt = now;
 await writeFile(STATE_FILE, JSON.stringify(state));
 await mkdir(OUT, { recursive: true });
 await cp('site', OUT, { recursive: true });
+// hand-checked innings fill in until the feed has one from the same day or later
+const shown = structuredClone(state.form);
+for (const f of JSON.parse(await readFile(SEED_FILE))) {
+  const id = idx.get(norm(f.name)), at = Date.parse(f.date + 'T00:00:00Z');
+  if (id === undefined || shown[id]?.some(x => x.at >= at)) continue;
+  (shown[id] ??= []).unshift({ kind: f.kind, line: f.line, match: f.match, at });
+}
 await writeFile(`${OUT}/data.json`, JSON.stringify({
-  squad, form: state.form, updatedAt: state.updatedAt, topic: NTFY_PREFIX,
+  squad, form: shown, updatedAt: state.updatedAt, topic: NTFY_PREFIX,
   matches: mine.map(({ id, name, matchType, status, venue, dateTimeGMT, matchStarted, matchEnded, score, players }) =>
     ({ id, name, matchType, status, venue, dateTimeGMT, matchStarted, matchEnded, score, players })),
 }));

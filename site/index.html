@@ -55,7 +55,8 @@ const card=m=>`<div class="card"><span class="tag">${status(m)}</span><span clas
 <div class="sm">SRH: ${m.players.map(n=>`<a href="#player-${pid(n)}">${n}</a>${recent(pid(n))?` <span class="dim">(last: ${recent(pid(n))})</span>`:""}`).join(", ")}</div></div>`;
 // the batting and bowling lines from a player's latest tracked match
 const recent=id=>{const f=FORM[id]||[];return f.filter(x=>x.at===f[0].at&&x.match===f[0].match).map(x=>esc(x.line)).join(", ")};
-const pcard=p=>`<a class="card" href="#player-${p.id}"><b>${follow.has(p.name)?"★ ":""}${p.name}</b><div class="sm dim">${p.role} · ${p.country}</div>${recent(p.id)?`<div class="sm">Last: <b>${recent(p.id)}</b></div>`:""}</a>`;
+const day=t=>new Date(t).toLocaleDateString([],{day:"numeric",month:"short",timeZone:"UTC"});
+const pcard=p=>`<a class="card" href="#player-${p.id}"><b>${follow.has(p.name)?"★ ":""}${p.name}</b><div class="sm dim">${p.role} · ${p.country}</div><div class="sm">${recent(p.id)?`Last: <b>${recent(p.id)}</b> <span class="dim">${day(FORM[p.id][0].at)}</span>`:'<span class="dim">No recent score found</span>'}</div></a>`;
 const list=(a,empty)=>a.length?a.map(card).join(""):`<div class="card dim">${empty}</div>`;
 
 function home(){
