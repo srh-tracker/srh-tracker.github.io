@@ -66,3 +66,16 @@ export function validSubscription(s) {
       && typeof s.keys?.p256dh === 'string' && typeof s.keys?.auth === 'string';
   } catch { return false; }
 }
+
+export function teamIds(match, squad) {
+  const teams = (match.teams ?? []).map(norm);
+  return squad.filter(p => p.teams.some(t => teams.includes(norm(t)))).map(p => p.id);
+}
+
+// Hand-checked fixtures fill gaps in the feed; a feed match with the same teams and day wins.
+export function withFixtures(matches, fixtures, now) {
+  const key = m => (m.teams ?? []).map(t => norm(t.replace('&', 'and'))).sort().join('|');
+  const extra = fixtures.filter(f => (f.matchEnded ? now - startMs(f) < 7 * 864e5 : now < startMs(f) + f.hours * 36e5)
+    && !matches.some(m => key(m) === key(f) && Math.abs(startMs(m) - startMs(f)) < 18 * 36e5));
+  return [...matches, ...extra.map(f => ({ ...f }))];
+}

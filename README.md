@@ -16,6 +16,6 @@ GitHub Actions updates the data about every 15 minutes, GitHub Pages hosts the s
 - GitHub can delay or skip scheduled runs, and turns schedules off after 60 days without repository activity.
 - ntfy topics are public: anyone who knows one can read it or post to it. ntfy.sh also limits how many messages it accepts.
 - The feed's response fields are untested with a real key, and domestic coverage is unconfirmed.
-- No "in or out of the XI" alert. Players are matched by name; see `aliases` in `squad.json`.
+- No "in or out of the XI" alert. The free feed often has no squads, so players are matched by the `teams` in `squad.json`; `fixtures.json` fills gaps in the feed.
 
 `npm test` runs against a fake feed.

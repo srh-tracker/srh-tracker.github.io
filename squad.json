@@ -6,7 +6,10 @@
   "country": "India",
   "price": 14,
   "how": "Retained",
-  "aliases": []
+  "aliases": [],
+  "teams": [
+   "India"
+  ]
  },
  {
   "id": 1,
@@ -15,7 +18,10 @@
   "country": "India",
   "price": 0.3,
   "how": "Auction",
-  "aliases": []
+  "aliases": [],
+  "teams": [
+   "Karnataka"
+  ]
  },
  {
   "id": 2,
@@ -26,6 +32,9 @@
   "how": "Auction",
   "aliases": [
    "Abhishek Porel"
+  ],
+  "teams": [
+   "Bengal"
   ]
  },
  {
@@ -35,7 +44,8 @@
   "country": "India",
   "price": 0.3,
   "how": "Retained",
-  "aliases": []
+  "aliases": [],
+  "teams": []
  },
  {
   "id": 4,
@@ -46,7 +56,8 @@
   "how": "Auction",
   "aliases": [
    "B Yeswanth"
-  ]
+  ],
+  "teams": []
  },
  {
   "id": 5,
@@ -55,7 +66,8 @@
   "country": "England",
   "price": 1,
   "how": "Retained",
-  "aliases": []
+  "aliases": [],
+  "teams": []
  },
  {
   "id": 6,
@@ -64,7 +76,10 @@
   "country": "Sri Lanka",
   "price": 1.2,
   "how": "Retained",
-  "aliases": []
+  "aliases": [],
+  "teams": [
+   "Sri Lanka"
+  ]
  },
  {
   "id": 7,
@@ -73,7 +88,10 @@
   "country": "India",
   "price": 0.3,
   "how": "Retained",
-  "aliases": []
+  "aliases": [],
+  "teams": [
+   "Vidarbha"
+  ]
  },
  {
   "id": 8,
@@ -82,7 +100,8 @@
   "country": "South Africa",
   "price": 23,
   "how": "Retained",
-  "aliases": []
+  "aliases": [],
+  "teams": []
  },
  {
   "id": 9,
@@ -91,7 +110,10 @@
   "country": "India",
   "price": 11.25,
   "how": "Retained",
-  "aliases": []
+  "aliases": [],
+  "teams": [
+   "India"
+  ]
  },
  {
   "id": 10,
@@ -100,7 +122,10 @@
   "country": "India",
   "price": 4.8,
   "how": "Trade",
-  "aliases": []
+  "aliases": [],
+  "teams": [
+   "Rajasthan"
+  ]
  },
  {
   "id": 11,
@@ -111,6 +136,9 @@
   "how": "Retained",
   "aliases": [
    "Krains Fuletra"
+  ],
+  "teams": [
+   "Saurashtra"
   ]
  },
  {
@@ -120,7 +148,10 @@
   "country": "Australia",
   "price": 2,
   "how": "Trade",
-  "aliases": []
+  "aliases": [],
+  "teams": [
+   "Hobart Hurricanes"
+  ]
  },
  {
   "id": 13,
@@ -131,7 +162,8 @@
   "how": "Retained",
   "aliases": [
    "Nitish Reddy"
-  ]
+  ],
+  "teams": []
  },
  {
   "id": 14,
@@ -140,7 +172,10 @@
   "country": "Australia",
   "price": 18,
   "how": "Retained",
-  "aliases": []
+  "aliases": [],
+  "teams": [
+   "Australia"
+  ]
  },
  {
   "id": 15,
@@ -149,7 +184,10 @@
   "country": "India",
   "price": 0.3,
   "how": "Retained",
-  "aliases": []
+  "aliases": [],
+  "teams": [
+   "Vidarbha"
+  ]
  },
  {
   "id": 16,
@@ -158,7 +196,10 @@
   "country": "New Zealand",
   "price": 2,
   "how": "Auction",
-  "aliases": []
+  "aliases": [],
+  "teams": [
+   "New Zealand"
+  ]
  },
  {
   "id": 17,
@@ -167,7 +208,10 @@
   "country": "India",
   "price": 3.2,
   "how": "Auction",
-  "aliases": []
+  "aliases": [],
+  "teams": [
+   "Railways"
+  ]
  },
  {
   "id": 18,
@@ -176,7 +220,10 @@
   "country": "India",
   "price": 0.3,
   "how": "Retained",
-  "aliases": []
+  "aliases": [],
+  "teams": [
+   "Bihar"
+  ]
  },
  {
   "id": 19,
@@ -185,7 +232,10 @@
   "country": "India",
   "price": 1.5,
   "how": "Retained",
-  "aliases": []
+  "aliases": [],
+  "teams": [
+   "Punjab"
+  ]
  },
  {
   "id": 20,
@@ -194,7 +244,10 @@
   "country": "West Indies",
   "price": 3.8,
   "how": "Auction",
-  "aliases": []
+  "aliases": [],
+  "teams": [
+   "Hobart Hurricanes"
+  ]
  },
  {
   "id": 21,
@@ -203,7 +256,8 @@
   "country": "West Indies",
   "price": 2,
   "how": "Auction",
-  "aliases": []
+  "aliases": [],
+  "teams": []
  },
  {
   "id": 22,
@@ -212,7 +266,10 @@
   "country": "India",
   "price": 0.3,
   "how": "Retained",
-  "aliases": []
+  "aliases": [],
+  "teams": [
+   "Madhya Pradesh"
+  ]
  },
  {
   "id": 23,
@@ -225,6 +282,9 @@
    "R Smaran",
    "Ravichandran Smaran",
    "Smaran R"
+  ],
+  "teams": [
+   "Karnataka"
   ]
  },
  {
@@ -236,6 +296,7 @@
   "how": "Trade",
   "aliases": [
    "Thangarasu Natarajan"
-  ]
+  ],
+  "teams": []
  }
 ]

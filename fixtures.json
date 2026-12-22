@@ -1,0 +1,527 @@
+[
+ {
+  "id": "seed-0",
+  "name": "India vs Sri Lanka, Sri Lanka tour of India · 1st T20I",
+  "teams": [
+   "India",
+   "Sri Lanka"
+  ],
+  "venue": "Rajkot",
+  "dateTimeGMT": "2026-12-22T13:30:00",
+  "hours": 4,
+  "matchType": "t20",
+  "status": "India won by 5 wickets: SL 168/8, IND 169/5 (16.3 ov)",
+  "matchStarted": true,
+  "matchEnded": true
+ },
+ {
+  "id": "seed-1",
+  "name": "Bengal vs Kerala, Vijay Hazare Trophy",
+  "teams": [
+   "Bengal",
+   "Kerala"
+  ],
+  "venue": "Ranchi",
+  "dateTimeGMT": "2026-12-24T03:15:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-2",
+  "name": "Karnataka vs Puducherry, Vijay Hazare Trophy",
+  "teams": [
+   "Karnataka",
+   "Puducherry"
+  ],
+  "venue": "Ranchi",
+  "dateTimeGMT": "2026-12-24T03:15:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-3",
+  "name": "Vidarbha vs Andhra, Vijay Hazare Trophy",
+  "teams": [
+   "Vidarbha",
+   "Andhra"
+  ],
+  "venue": "Rajkot",
+  "dateTimeGMT": "2026-12-24T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-4",
+  "name": "Punjab vs Chandigarh, Vijay Hazare Trophy",
+  "teams": [
+   "Punjab",
+   "Chandigarh"
+  ],
+  "venue": "Ahmedabad",
+  "dateTimeGMT": "2026-12-24T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-5",
+  "name": "Rajasthan vs Himachal Pradesh, Vijay Hazare Trophy",
+  "teams": [
+   "Rajasthan",
+   "Himachal Pradesh"
+  ],
+  "venue": "Ahmedabad",
+  "dateTimeGMT": "2026-12-24T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-6",
+  "name": "Bihar vs Uttarakhand, Vijay Hazare Trophy",
+  "teams": [
+   "Bihar",
+   "Uttarakhand"
+  ],
+  "venue": "Rajkot",
+  "dateTimeGMT": "2026-12-24T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-7",
+  "name": "Saurashtra vs Jammu and Kashmir, Vijay Hazare Trophy",
+  "teams": [
+   "Saurashtra",
+   "Jammu and Kashmir"
+  ],
+  "venue": "Bengaluru",
+  "dateTimeGMT": "2026-12-24T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-8",
+  "name": "Madhya Pradesh vs Baroda, Vijay Hazare Trophy",
+  "teams": [
+   "Madhya Pradesh",
+   "Baroda"
+  ],
+  "venue": "Rajkot",
+  "dateTimeGMT": "2026-12-24T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-9",
+  "name": "Railways vs Tamil Nadu, Vijay Hazare Trophy",
+  "teams": [
+   "Railways",
+   "Tamil Nadu"
+  ],
+  "venue": "Rajkot",
+  "dateTimeGMT": "2026-12-24T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-10",
+  "name": "Melbourne Renegades vs Hobart Hurricanes, Big Bash League",
+  "teams": [
+   "Melbourne Renegades",
+   "Hobart Hurricanes"
+  ],
+  "venue": "Melbourne",
+  "dateTimeGMT": "2026-12-24T08:15:00",
+  "hours": 4,
+  "matchType": "t20",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-11",
+  "name": "India vs Sri Lanka, Sri Lanka tour of India · 2nd T20I",
+  "teams": [
+   "India",
+   "Sri Lanka"
+  ],
+  "venue": "Cuttack",
+  "dateTimeGMT": "2026-12-24T13:30:00",
+  "hours": 4,
+  "matchType": "t20",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-12",
+  "name": "Australia vs New Zealand, 3rd Test (five days)",
+  "teams": [
+   "Australia",
+   "New Zealand"
+  ],
+  "venue": "MCG, Melbourne",
+  "dateTimeGMT": "2026-12-25T23:30:00",
+  "hours": 103,
+  "matchType": "test",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-13",
+  "name": "Bengal vs Tripura, Vijay Hazare Trophy",
+  "teams": [
+   "Bengal",
+   "Tripura"
+  ],
+  "venue": "Ranchi",
+  "dateTimeGMT": "2026-12-27T03:15:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-14",
+  "name": "Karnataka vs Uttar Pradesh, Vijay Hazare Trophy",
+  "teams": [
+   "Karnataka",
+   "Uttar Pradesh"
+  ],
+  "venue": "Ranchi",
+  "dateTimeGMT": "2026-12-27T03:15:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-15",
+  "name": "Vidarbha vs Bihar, Vijay Hazare Trophy",
+  "teams": [
+   "Vidarbha",
+   "Bihar"
+  ],
+  "venue": "Rajkot",
+  "dateTimeGMT": "2026-12-27T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-16",
+  "name": "Punjab vs Goa, Vijay Hazare Trophy",
+  "teams": [
+   "Punjab",
+   "Goa"
+  ],
+  "venue": "Ahmedabad",
+  "dateTimeGMT": "2026-12-27T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-17",
+  "name": "Rajasthan vs Chhattisgarh, Vijay Hazare Trophy",
+  "teams": [
+   "Rajasthan",
+   "Chhattisgarh"
+  ],
+  "venue": "Ahmedabad",
+  "dateTimeGMT": "2026-12-27T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-18",
+  "name": "Saurashtra vs Haryana, Vijay Hazare Trophy",
+  "teams": [
+   "Saurashtra",
+   "Haryana"
+  ],
+  "venue": "Bengaluru",
+  "dateTimeGMT": "2026-12-27T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-19",
+  "name": "Madhya Pradesh vs Railways, Vijay Hazare Trophy",
+  "teams": [
+   "Madhya Pradesh",
+   "Railways"
+  ],
+  "venue": "Rajkot",
+  "dateTimeGMT": "2026-12-27T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-20",
+  "name": "India vs Sri Lanka, Sri Lanka tour of India · 3rd T20I",
+  "teams": [
+   "India",
+   "Sri Lanka"
+  ],
+  "venue": "Pune",
+  "dateTimeGMT": "2026-12-27T13:30:00",
+  "hours": 4,
+  "matchType": "t20",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-21",
+  "name": "Bengal vs Assam, Vijay Hazare Trophy",
+  "teams": [
+   "Bengal",
+   "Assam"
+  ],
+  "venue": "Ranchi",
+  "dateTimeGMT": "2026-12-29T03:15:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-22",
+  "name": "Karnataka vs Odisha, Vijay Hazare Trophy",
+  "teams": [
+   "Karnataka",
+   "Odisha"
+  ],
+  "venue": "Ranchi",
+  "dateTimeGMT": "2026-12-29T03:15:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-23",
+  "name": "Vidarbha vs Tamil Nadu, Vijay Hazare Trophy",
+  "teams": [
+   "Vidarbha",
+   "Tamil Nadu"
+  ],
+  "venue": "Rajkot",
+  "dateTimeGMT": "2026-12-29T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-24",
+  "name": "Punjab vs Rajasthan, Vijay Hazare Trophy",
+  "teams": [
+   "Punjab",
+   "Rajasthan"
+  ],
+  "venue": "Ahmedabad",
+  "dateTimeGMT": "2026-12-29T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-25",
+  "name": "Bihar vs Railways, Vijay Hazare Trophy",
+  "teams": [
+   "Bihar",
+   "Railways"
+  ],
+  "venue": "Rajkot",
+  "dateTimeGMT": "2026-12-29T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-26",
+  "name": "Saurashtra vs Hyderabad, Vijay Hazare Trophy",
+  "teams": [
+   "Saurashtra",
+   "Hyderabad"
+  ],
+  "venue": "Bengaluru",
+  "dateTimeGMT": "2026-12-29T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-27",
+  "name": "Madhya Pradesh vs Uttarakhand, Vijay Hazare Trophy",
+  "teams": [
+   "Madhya Pradesh",
+   "Uttarakhand"
+  ],
+  "venue": "Rajkot",
+  "dateTimeGMT": "2026-12-29T03:30:00",
+  "hours": 8,
+  "matchType": "odi",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-28",
+  "name": "Hobart Hurricanes vs Melbourne Stars, Big Bash League",
+  "teams": [
+   "Hobart Hurricanes",
+   "Melbourne Stars"
+  ],
+  "venue": "Hobart",
+  "dateTimeGMT": "2026-12-29T08:15:00",
+  "hours": 4,
+  "matchType": "t20",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-29",
+  "name": "Brisbane Heat vs Hobart Hurricanes, Big Bash League",
+  "teams": [
+   "Brisbane Heat",
+   "Hobart Hurricanes"
+  ],
+  "venue": "Brisbane",
+  "dateTimeGMT": "2027-01-01T08:15:00",
+  "hours": 4,
+  "matchType": "t20",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-30",
+  "name": "Hobart Hurricanes vs Sydney Thunder, Big Bash League",
+  "teams": [
+   "Hobart Hurricanes",
+   "Sydney Thunder"
+  ],
+  "venue": "Hobart",
+  "dateTimeGMT": "2027-01-05T08:15:00",
+  "hours": 4,
+  "matchType": "t20",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-31",
+  "name": "Hobart Hurricanes vs Adelaide Strikers, Big Bash League",
+  "teams": [
+   "Hobart Hurricanes",
+   "Adelaide Strikers"
+  ],
+  "venue": "Launceston",
+  "dateTimeGMT": "2027-01-09T08:15:00",
+  "hours": 4,
+  "matchType": "t20",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-32",
+  "name": "Adelaide Strikers vs Hobart Hurricanes, Big Bash League",
+  "teams": [
+   "Adelaide Strikers",
+   "Hobart Hurricanes"
+  ],
+  "venue": "Adelaide",
+  "dateTimeGMT": "2027-01-12T08:15:00",
+  "hours": 4,
+  "matchType": "t20",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-33",
+  "name": "Melbourne Stars vs Hobart Hurricanes, Big Bash League",
+  "teams": [
+   "Melbourne Stars",
+   "Hobart Hurricanes"
+  ],
+  "venue": "MCG, Melbourne",
+  "dateTimeGMT": "2027-01-14T08:15:00",
+  "hours": 4,
+  "matchType": "t20",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ },
+ {
+  "id": "seed-34",
+  "name": "Hobart Hurricanes vs Sydney Sixers, Big Bash League",
+  "teams": [
+   "Hobart Hurricanes",
+   "Sydney Sixers"
+  ],
+  "venue": "Hobart",
+  "dateTimeGMT": "2027-01-17T02:40:00",
+  "hours": 4,
+  "matchType": "t20",
+  "status": "Fixture from a list checked 22 Dec",
+  "matchStarted": false,
+  "matchEnded": false
+ }
+]

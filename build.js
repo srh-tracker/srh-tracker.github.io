@@ -1,13 +1,14 @@
 // One update run: read the feed, send ntfy alerts, write the site into dist/.
 import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
-import { indexSquad, squadIds, events, form, startMs } from './lib.js';
+import { indexSquad, squadIds, events, form, startMs, teamIds, withFixtures } from './lib.js';
 
 const { CRICKET_API_KEY, NTFY_PREFIX = '', API_BASE = 'https://api.cricapi.com/v1', NTFY_BASE = 'https://ntfy.sh',
-  STATE_FILE = 'state.json', OUT = 'dist', DAILY_LIMIT = '100' } = process.env;
+  STATE_FILE = 'state.json', FIXTURES_FILE = 'fixtures.json', OUT = 'dist', DAILY_LIMIT = '100' } = process.env;
 if (!CRICKET_API_KEY) throw new Error('Set the CRICKET_API_KEY secret');
 
 const squad = JSON.parse(await readFile('squad.json'));
 const idx = indexSquad(squad);
+const fixtures = JSON.parse(await readFile(FIXTURES_FILE));
 let state = { matches: {}, squads: {}, seen: {}, form: {}, day: '', hits: 0, currentAt: 0, listedAt: 0, updatedAt: 0 };
 try { state = { ...state, ...JSON.parse(await readFile(STATE_FILE)) }; } catch (e) { if (e.code !== 'ENOENT') throw e; }
 
@@ -32,23 +33,27 @@ async function api(path, params = {}) {
 const merge = list => { for (const m of list ?? []) state.matches[m.id] = { ...state.matches[m.id], ...m }; };
 
 if (now - state.currentAt >= 45 * 60e3) { const d = await api('currentMatches'); if (d) { merge(d); state.currentAt = now; } }
-if (now - state.listedAt >= 24 * 3600e3) {
-  const pages = [await api('matches'), await api('matches', { offset: 25 })];
+// the feed returns 25 fixtures a page; refetch once if an older version read only two pages
+if (state.listVersion !== 2 || now - state.listedAt >= 24 * 3600e3) {
+  const pages = [];
+  for (let offset = 0; offset < 150; offset += 25) pages.push(await api('matches', { offset }));
   pages.forEach(merge);
-  if (pages[0]) state.listedAt = now;
+  if (pages[0]) { state.listedAt = now; state.listVersion = 2; }
 }
 
 const isLive = m => m.matchStarted && !m.matchEnded;
 // squads: live matches first, then the soonest; a few per run
 const need = Object.values(state.matches)
-  .filter(m => (isLive(m) || (startMs(m) > now && startMs(m) - now < 36 * 3600e3)) && !state.squads[m.id]?.ids.length && now - (state.squads[m.id]?.at ?? 0) > 12 * 3600e3)
+  .filter(m => m.hasSquad && (isLive(m) || (startMs(m) > now && startMs(m) - now < 36 * 3600e3)) && !state.squads[m.id]?.ids.length && now - (state.squads[m.id]?.at ?? 0) > 12 * 3600e3)
   .sort((a, b) => isLive(b) - isLive(a) || startMs(a) - startMs(b));
 for (const m of need.slice(0, 3)) {
   const d = await api('match_squad', { id: m.id });
   if (d) state.squads[m.id] = { at: now, ids: squadIds(d, idx) };
 }
-for (const m of Object.values(state.matches)) m.players = state.squads[m.id]?.ids ?? [];
-const mine = Object.values(state.matches).filter(m => m.players.length);
+const all = withFixtures(Object.values(state.matches), fixtures, now);
+// a published squad is used when there is one, otherwise the player's usual team
+for (const m of all) m.players = state.squads[m.id]?.ids.length ? state.squads[m.id].ids : teamIds(m, squad);
+const mine = all.filter(m => m.players.length);
 
 // scorecards: the live match checked longest ago, two per run
 const cards = {};

@@ -3,11 +3,18 @@ import http from 'node:http';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { mkdtemp, readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
+import { teamIds, withFixtures } from '../lib.js';
+
+const when = new Date(Date.now() + 864e5).toISOString().slice(0, 19);
+const f = { teams: ['Jammu & Kashmir', 'Saurashtra'], dateTimeGMT: when, hours: 8 };
+assert.deepEqual(teamIds(f, [{ id: 1, teams: ['Saurashtra'] }, { id: 2, teams: ['India'] }]), [1]);
+assert.equal(withFixtures([], [f], Date.now()).length, 1);
+assert.equal(withFixtures([{ teams: ['Saurashtra', 'Jammu and Kashmir'], dateTimeGMT: when }], [f], Date.now()).length, 1, 'feed match replaces the backup');
 const run = promisify(execFile);
 
-const m = { id: 'x', name: 'A v B', matchType: 't20', venue: 'MCG', status: 'Live', dateTimeGMT: new Date().toISOString().slice(0, 19), matchStarted: true, matchEnded: false };
+const m = { id: 'x', name: 'A v B', matchType: 't20', venue: 'MCG', status: 'Live', dateTimeGMT: new Date().toISOString().slice(0, 19), matchStarted: true, matchEnded: false, hasSquad: true };
 const posted = [];
 const fake = http.createServer(async (req, res) => {
   if (req.method === 'POST') { let s = ''; for await (const c of req) s += c; posted.push(JSON.parse(s)); return res.end('{}'); }
@@ -16,7 +23,8 @@ const fake = http.createServer(async (req, res) => {
   res.end(JSON.stringify({ status: 'success', data }));
 }).listen(4600);
 const dir = await mkdtemp(tmpdir() + '/srh-');
-const env = { ...process.env, CRICKET_API_KEY: 'secret-test-key', NTFY_PREFIX: 'srh-test', API_BASE: 'http://localhost:4600', NTFY_BASE: 'http://localhost:4600', STATE_FILE: dir + '/state.json', OUT: dir + '/dist' };
+await writeFile(dir + '/fixtures.json', '[]');
+const env = { ...process.env, CRICKET_API_KEY: 'secret-test-key', NTFY_PREFIX: 'srh-test', API_BASE: 'http://localhost:4600', NTFY_BASE: 'http://localhost:4600', STATE_FILE: dir + '/state.json', OUT: dir + '/dist', FIXTURES_FILE: dir + '/fixtures.json' };
 try {
   await run('node', ['build.js'], { env });
   const data = JSON.parse(await readFile(dir + '/dist/data.json'));
