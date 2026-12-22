@@ -58,8 +58,13 @@ const mine = all.filter(m => m.players.length);
 // scorecards: the live match checked longest ago, two per run
 const cards = {};
 const due = mine.filter(m => isLive(m) || (m.matchEnded && m.cardAt && !m.final)).sort((a, b) => (a.cardAt ?? 0) - (b.cardAt ?? 0));
-for (const m of due.slice(0, 2)) {
+// finished matches that were never seen live, newest first; give up after two tries
+const missed = mine.filter(m => m.matchEnded && !m.cardAt && !m.id.startsWith('seed-') && (m.cardTries ?? 0) < 2)
+  .sort((a, b) => startMs(b) - startMs(a));
+for (const m of [...due.slice(0, 2), ...missed.slice(0, 8)]) {
+  const before = state.hits;
   const d = await api('match_scorecard', { id: m.id });
+  if (state.hits > before && !m.cardAt) m.cardTries = (m.cardTries ?? 0) + 1;
   if (!d) continue;
   cards[m.id] = d; m.cardAt = now; if (m.matchEnded) m.final = true;
   form(d, m, idx, state.form);
@@ -89,4 +94,5 @@ await writeFile(`${OUT}/data.json`, JSON.stringify({
   matches: mine.map(({ id, name, matchType, status, venue, dateTimeGMT, matchStarted, matchEnded, score, players }) =>
     ({ id, name, matchType, status, venue, dateTimeGMT, matchStarted, matchEnded, score, players })),
 }));
+console.log(`form: ${Object.keys(state.form).length} players, ${Object.keys(cards).length} scorecards read this run`);
 console.log(`done: ${mine.length} matches, ${state.hits}/${limit} hits today`);
