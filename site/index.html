@@ -52,8 +52,10 @@ const when=d=>d.toLocaleString([],{weekday:"short",day:"numeric",month:"short",h
 const pid=n=>P.find(p=>p.name===n).id;
 const card=m=>`<div class="card"><span class="tag">${status(m)}</span><span class="sm dim">${m.series}</span>
 <div><b>${m.name}</b></div><div class="sm">${when(m.start)} · ${m.venue}</div><div>${m.score}</div><div class="sm dim">${m.note}</div>
-<div class="sm">SRH: ${m.players.map(n=>`<a href="#player-${pid(n)}">${n}</a>`).join(", ")}</div></div>`;
-const pcard=p=>`<a class="card" href="#player-${p.id}"><b>${follow.has(p.name)?"★ ":""}${p.name}</b><div class="sm dim">${p.role} · ${p.country}</div></a>`;
+<div class="sm">SRH: ${m.players.map(n=>`<a href="#player-${pid(n)}">${n}</a>${recent(pid(n))?` <span class="dim">(last: ${recent(pid(n))})</span>`:""}`).join(", ")}</div></div>`;
+// the batting and bowling lines from a player's latest tracked match
+const recent=id=>{const f=FORM[id]||[];return f.filter(x=>x.at===f[0].at&&x.match===f[0].match).map(x=>esc(x.line)).join(", ")};
+const pcard=p=>`<a class="card" href="#player-${p.id}"><b>${follow.has(p.name)?"★ ":""}${p.name}</b><div class="sm dim">${p.role} · ${p.country}</div>${recent(p.id)?`<div class="sm">Last: <b>${recent(p.id)}</b></div>`:""}</a>`;
 const list=(a,empty)=>a.length?a.map(card).join(""):`<div class="card dim">${empty}</div>`;
 
 function home(){
@@ -61,7 +63,7 @@ function home(){
  app.innerHTML=`<div class="hero"><h1>Every Sunriser. Every match they play.</h1><p>The IPL 2027 squad across international, franchise and domestic cricket.</p><a class="btn p" href="#players">Browse players</a><a class="btn" href="#matches">See matches</a></div>
  <h2>${live.length?"Scheduled right now":"Next up"}</h2>${list(live.length?live:next.slice(0,2),"No fixtures listed yet.")}
  <h2>Recent results</h2>${list(M.filter(m=>m.ended).reverse().slice(0,5),"None yet.")}
- <h2>The squad <span class="tag">25</span></h2><div class="grid">${P.slice(0,6).map(pcard).join("")}</div><a class="btn" href="#players">See all players</a>`;
+ <h2>The squad <span class="tag">25</span></h2><div class="grid">${[...P].sort((a,b)=>(FORM[b.id]?.[0]?.at||0)-(FORM[a.id]?.[0]?.at||0)).slice(0,6).map(pcard).join("")}</div><a class="btn" href="#players">See all players</a>`;
 }
 function players(){
  app.innerHTML=`<h1>The squad</h1><p class="dim">25 players, 8 overseas. Captain: Pat Cummins. Head coach: Daniel Vettori.</p>
