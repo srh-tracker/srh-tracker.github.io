@@ -31,77 +31,87 @@ footer{max-width:760px;margin:24px auto;padding:0 16px}
 </style>
 </head>
 <body>
-<header><a href="#home"><b>SRH</b>Tracker</a><button id="theme">Theme</button></header>
+<header><a href="#home"><b>SRH</b>Tracker</a><div><button id="lang">తెలుగు</button> <button id="theme">Theme</button></div></header>
 <main id="app"></main>
-<footer class="dim sm">Unofficial fan project, not affiliated with Sunrisers Hyderabad, the IPL, the BCCI or any broadcaster. <span id="upd"></span> Scores can lag well over 15 minutes. Players are matched to fixtures by team, so being listed does not mean they are selected. Times are in your time zone.</footer>
+<footer class="dim sm"><span id="about">Unofficial fan project, not affiliated with Sunrisers Hyderabad, the IPL, the BCCI or any broadcaster.</span> <span id="upd"></span> <span id="note">Scores can lag well over 15 minutes. Players are matched to fixtures by team, so being listed does not mean they are selected. Times are in your time zone.</span></footer>
 <nav id="nav"><a href="#home">Home</a><a href="#players">Players</a><a href="#matches">Matches</a><a href="#following">Alerts</a></nav>
 <script>
-let P=[],M=[],FORM={},TOPIC="";
+let P=[],M=[],FORM={},TOPIC="",UPDATED="";
+const TE={"Theme":"థీమ్","Home":"హోమ్","Players":"ఆటగాళ్లు","Matches":"మ్యాచ్‌లు","Alerts":"అలర్ట్‌లు","Every Sunriser. Every match they play.":"ప్రతి సన్‌రైజర్. వారు ఆడే ప్రతి మ్యాచ్.","The IPL 2027 squad across international, franchise and domestic cricket.":"అంతర్జాతీయ, ఫ్రాంచైజీ, దేశవాళీ క్రికెట్‌లో ఐపీఎల్ 2027 జట్టు.","Browse players":"ఆటగాళ్లను చూడండి","See matches":"మ్యాచ్‌లు చూడండి","Recent results":"ఇటీవలి ఫలితాలు","Scheduled right now":"ప్రస్తుతం షెడ్యూల్‌లో","Next up":"తదుపరి మ్యాచ్‌లు","The squad":"జట్టు","See all players":"అందరు ఆటగాళ్లు","None yet.":"ఇంకా ఏమీ లేవు.","No fixtures listed yet.":"ఇంకా మ్యాచ్‌లు లేవు.","No matches here.":"ఇక్కడ మ్యాచ్‌లు లేవు.","None listed.":"ఏమీ లేవు.","No fixture listed yet.":"ఇంకా మ్యాచ్ లేదు.","25 players, 8 overseas. Captain: Pat Cummins. Head coach: Daniel Vettori.":"25 మంది ఆటగాళ్లు, 8 మంది విదేశీయులు. కెప్టెన్: పాట్ కమిన్స్. హెడ్ కోచ్: డేనియల్ వెటోరి.","Search players by name":"పేరుతో వెతకండి","All roles":"అన్ని పాత్రలు","Batter":"బ్యాటర్","Wicketkeeper":"వికెట్ కీపర్","All-rounder":"ఆల్‌రౌండర్","Bowler":"బౌలర్","Indian and overseas":"భారతీయులు, విదేశీయులు","Indian":"భారతీయులు","Overseas":"విదేశీయులు","players":"ఆటగాళ్లు","Last":"చివరిది","last":"చివరిది","No recent score found":"ఇటీవలి స్కోరు లేదు","Completed":"ముగిసినవి","Live":"లైవ్","Today":"ఈరోజు","Upcoming":"రాబోయేవి","All":"అన్నీ","All players":"అందరు ఆటగాళ్లు","All series":"అన్ని ఫార్మాట్‌లు","Test":"టెస్ట్","One-day":"వన్డే","matches":"మ్యాచ్‌లు","Fixtures featuring Sunrisers players. Squad listing does not guarantee a place in the XI.":"సన్‌రైజర్స్ ఆటగాళ్ల మ్యాచ్‌లు. జట్టులో పేరు ఉన్నా తుది XIలో చోటు ఖాయం కాదు.","Following":"ఫాలో అవుతున్నారు","Follow":"ఫాలో","Price":"ధర","lakh":"లక్షలు","crore":"కోట్లు","Joined squad":"జట్టులో చేరిక","retained":"రిటైన్ చేశారు","traded in":"ట్రేడ్ ద్వారా","bought at the 2027 auction":"2027 వేలంలో కొన్నారు","Career stats":"కెరీర్ గణాంకాలు","Recent form":"ఇటీవలి ఫామ్","Fills in as matches are tracked.":"మ్యాచ్‌లు ట్రాక్ అయ్యేకొద్దీ నిండుతుంది.","Tracked matches":"ట్రాక్ చేసిన మ్యాచ్‌లు","Alerts arrive through the free ntfy app. Install it, tap +, and enter a topic below. They can be well over 15 minutes late.":"ఉచిత ntfy యాప్ ద్వారా అలర్ట్‌లు వస్తాయి. యాప్ ఇన్‌స్టాల్ చేసి, + నొక్కి, కింది టాపిక్ నమోదు చేయండి. అవి 15 నిమిషాల కంటే చాలా ఆలస్యం కావచ్చు.","Whole squad":"మొత్తం జట్టు","Topic":"టాపిక్","Open":"తెరవండి","Alerts are not set up yet.":"అలర్ట్‌లు ఇంకా సిద్ధం కాలేదు.","Open a player and tap Follow to list that player's own topic here.":"ఒక ఆటగాడి పేజీలో ఫాలో నొక్కితే అతని టాపిక్ ఇక్కడ కనిపిస్తుంది.","Followed players' matches":"మీరు ఫాలో అవుతున్న ఆటగాళ్ల మ్యాచ్‌లు","Unofficial fan project, not affiliated with Sunrisers Hyderabad, the IPL, the BCCI or any broadcaster.":"ఇది అనధికారిక ఫ్యాన్ ప్రాజెక్ట్. సన్‌రైజర్స్ హైదరాబాద్, ఐపీఎల్, బీసీసీఐ లేదా ఏ ప్రసారకర్తతోనూ సంబంధం లేదు.","Scores can lag well over 15 minutes. Players are matched to fixtures by team, so being listed does not mean they are selected. Times are in your time zone.":"స్కోర్లు 15 నిమిషాల కంటే చాలా ఆలస్యం కావచ్చు. జట్టు ఆధారంగా ఆటగాళ్లను మ్యాచ్‌లకు జత చేస్తాం, కాబట్టి పేరు ఉంటే ఎంపికైనట్టు కాదు. సమయాలు మీ టైమ్ జోన్‌లో ఉంటాయి.","Last updated":"చివరి అప్‌డేట్:","Waiting for first update.":"మొదటి అప్‌డేట్ కోసం వేచి ఉంది.","Couldn't load data. Try again shortly.":"డేటా లోడ్ కాలేదు. కాసేపటి తర్వాత ప్రయత్నించండి.","India":"భారత్","Australia":"ఆస్ట్రేలియా","England":"ఇంగ్లాండ్","South Africa":"దక్షిణాఫ్రికా","New Zealand":"న్యూజిలాండ్","Sri Lanka":"శ్రీలంక","West Indies":"వెస్టిండీస్"};
+let lang="en";try{lang=localStorage.getItem("srh-lang")||"en"}catch{}
+const t=s=>lang==="te"&&TE[s]||s,loc=()=>lang==="te"?"te-IN":[];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 async function load(){
  const d=await (await fetch("data.json",{cache:"no-store"})).json();P=d.squad;FORM=d.form;TOPIC=d.topic;
  M=d.matches.map(m=>({start:new Date(m.dateTimeGMT.replace(/Z?$/,"Z")),name:esc(m.name),venue:esc(m.venue),series:esc((m.matchType||"").toUpperCase()),note:esc(m.status),type:m.matchType,
   started:m.matchStarted,ended:m.matchEnded,score:(m.score||[]).map(s=>esc(`${s.inning}: ${s.r}/${s.w} (${s.o})`)).join("<br>"),players:m.players.map(i=>P[i].name)})).sort((a,b)=>a.start-b.start);
- document.querySelector("#upd").textContent=d.updatedAt?"Last updated "+new Date(d.updatedAt).toLocaleTimeString()+".":"Waiting for first update.";
+ UPDATED=d.updatedAt;chrome();
+}
+function chrome(){
+ document.documentElement.lang=lang;$("#theme").textContent=t("Theme");$("#lang").textContent=lang==="te"?"English":"తెలుగు";
+ ["Home","Players","Matches","Alerts"].forEach((s,i)=>document.querySelectorAll("#nav a")[i].textContent=t(s));
+ $("#about").textContent=t("Unofficial fan project, not affiliated with Sunrisers Hyderabad, the IPL, the BCCI or any broadcaster.");
+ $("#note").textContent=t("Scores can lag well over 15 minutes. Players are matched to fixtures by team, so being listed does not mean they are selected. Times are in your time zone.");
+ $("#upd").textContent=UPDATED?t("Last updated")+" "+new Date(UPDATED).toLocaleTimeString(loc())+".":t("Waiting for first update.");
 }
 const $=s=>document.querySelector(s),app=$("#app");
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let follow=new Set(store.get("srh-follow",[])),tab="Completed",who="",type="",q="",role="",origin="";
 const status=m=>m.ended?"Completed":m.started?"Live":"Upcoming";
-const when=d=>d.toLocaleString([],{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const when=d=>d.toLocaleString(loc(),{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
 const pid=n=>P.find(p=>p.name===n).id;
-const card=m=>`<div class="card"><span class="tag">${status(m)}</span><span class="sm dim">${m.series}</span>
+const card=m=>`<div class="card"><span class="tag">${t(status(m))}</span><span class="sm dim">${m.series}</span>
 <div><b>${m.name}</b></div><div class="sm">${when(m.start)} · ${m.venue}</div><div>${m.score}</div><div class="sm dim">${m.note}</div>
-<div class="sm">SRH: ${m.players.map(n=>`<a href="#player-${pid(n)}">${n}</a>${recent(pid(n))?` <span class="dim">(last: ${recent(pid(n))})</span>`:""}`).join(", ")}</div></div>`;
+<div class="sm">SRH: ${m.players.map(n=>`<a href="#player-${pid(n)}">${n}</a>${recent(pid(n))?` <span class="dim">(${t("last")}: ${recent(pid(n))})</span>`:""}`).join(", ")}</div></div>`;
 // the batting and bowling lines from a player's latest tracked match
 const recent=id=>{const f=FORM[id]||[];return f.filter(x=>x.at===f[0].at&&x.match===f[0].match).map(x=>esc(x.line)).join(", ")};
-const day=t=>new Date(t).toLocaleDateString([],{day:"numeric",month:"short",timeZone:"UTC"});
-const pcard=p=>`<a class="card" href="#player-${p.id}"><b>${follow.has(p.name)?"★ ":""}${p.name}</b><div class="sm dim">${p.role} · ${p.country}</div><div class="sm">${recent(p.id)?`Last: <b>${recent(p.id)}</b> <span class="dim">${day(FORM[p.id][0].at)}</span>`:'<span class="dim">No recent score found</span>'}</div></a>`;
-const list=(a,empty)=>a.length?a.map(card).join(""):`<div class="card dim">${empty}</div>`;
+const day=t=>new Date(t).toLocaleDateString(loc(),{day:"numeric",month:"short",timeZone:"UTC"});
+const pcard=p=>`<a class="card" href="#player-${p.id}"><b>${follow.has(p.name)?"★ ":""}${p.name}</b><div class="sm dim">${t(p.role)} · ${t(p.country)}</div><div class="sm">${recent(p.id)?`${t("Last")}: <b>${recent(p.id)}</b> <span class="dim">${day(FORM[p.id][0].at)}</span>`:`<span class="dim">${t("No recent score found")}</span>`}</div></a>`;
+const list=(a,empty)=>a.length?a.map(card).join(""):`<div class="card dim">${t(empty)}</div>`;
 
 function home(){
  const live=M.filter(m=>status(m)==="Live"),next=M.filter(m=>status(m)==="Upcoming");
- app.innerHTML=`<div class="hero"><h1>Every Sunriser. Every match they play.</h1><p>The IPL 2027 squad across international, franchise and domestic cricket.</p><a class="btn p" href="#players">Browse players</a><a class="btn" href="#matches">See matches</a></div>
- <h2>Recent results</h2>${list(M.filter(m=>m.ended).reverse().slice(0,5),"None yet.")}
- <h2>${live.length?"Scheduled right now":"Next up"}</h2>${list(live.length?live:next.slice(0,2),"No fixtures listed yet.")}
- <h2>The squad <span class="tag">25</span></h2><div class="grid">${[...P].sort((a,b)=>(FORM[b.id]?.[0]?.at||0)-(FORM[a.id]?.[0]?.at||0)).slice(0,6).map(pcard).join("")}</div><a class="btn" href="#players">See all players</a>`;
+ app.innerHTML=`<div class="hero"><h1>${t("Every Sunriser. Every match they play.")}</h1><p>${t("The IPL 2027 squad across international, franchise and domestic cricket.")}</p><a class="btn p" href="#players">${t("Browse players")}</a><a class="btn" href="#matches">${t("See matches")}</a></div>
+ <h2>${t("Recent results")}</h2>${list(M.filter(m=>m.ended).reverse().slice(0,5),"None yet.")}
+ <h2>${t(live.length?"Scheduled right now":"Next up")}</h2>${list(live.length?live:next.slice(0,2),"No fixtures listed yet.")}
+ <h2>${t("The squad")} <span class="tag">25</span></h2><div class="grid">${[...P].sort((a,b)=>(FORM[b.id]?.[0]?.at||0)-(FORM[a.id]?.[0]?.at||0)).slice(0,6).map(pcard).join("")}</div><a class="btn" href="#players">${t("See all players")}</a>`;
 }
 function players(){
- app.innerHTML=`<h1>The squad</h1><p class="dim">25 players, 8 overseas. Captain: Pat Cummins. Head coach: Daniel Vettori.</p>
- <input id="q" type="search" placeholder="Search players by name" aria-label="Search players" value="${q.replace(/["&<>]/g,"")}">
- <select id="role" aria-label="Role"><option value="">All roles</option>${["Batter","Wicketkeeper","All-rounder","Bowler"].map(r=>`<option>${r}</option>`).join("")}</select>
- <select id="origin" aria-label="Origin"><option value="">Indian and overseas</option><option>Indian</option><option>Overseas</option></select><p id="count" class="sm dim"></p><div id="grid" class="grid"></div>`;
+ app.innerHTML=`<h1>${t("The squad")}</h1><p class="dim">${t("25 players, 8 overseas. Captain: Pat Cummins. Head coach: Daniel Vettori.")}</p>
+ <input id="q" type="search" placeholder="${t("Search players by name")}" aria-label="${t("Search players by name")}" value="${q.replace(/["&<>]/g,"")}">
+ <select id="role" aria-label="Role"><option value="">${t("All roles")}</option>${["Batter","Wicketkeeper","All-rounder","Bowler"].map(r=>`<option value="${r}">${t(r)}</option>`).join("")}</select>
+ <select id="origin" aria-label="Origin"><option value="">${t("Indian and overseas")}</option><option value="Indian">${t("Indian")}</option><option value="Overseas">${t("Overseas")}</option></select><p id="count" class="sm dim"></p><div id="grid" class="grid"></div>`;
  $("#role").value=role;$("#origin").value=origin;
- const draw=()=>{const a=P.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())&&(!role||p.role===role)&&(!origin||(p.country==="India")===(origin==="Indian")));$("#count").textContent=a.length+" players";$("#grid").innerHTML=a.map(pcard).join("")};
+ const draw=()=>{const a=P.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())&&(!role||p.role===role)&&(!origin||(p.country==="India")===(origin==="Indian")));$("#count").textContent=a.length+" "+t("players");$("#grid").innerHTML=a.map(pcard).join("")};
  $("#q").oninput=e=>{q=e.target.value;draw()};$("#role").onchange=e=>{role=e.target.value;draw()};$("#origin").onchange=e=>{origin=e.target.value;draw()};draw();
 }
 function player(p){
  const search=s=>`https://www.google.com/search?q=${encodeURIComponent(p.name+" "+s)}`;
- app.innerHTML=`<a class="btn" href="#players">← Players</a><div class="hero"><h1>${p.name}</h1><p>${p.role} · ${p.country}</p><button class="btn p" id="f">${follow.has(p.name)?"★ Following":"☆ Follow"}</button></div>
- <div class="card"> Price: <b>${p.price<1?"₹"+Math.round(p.price*100)+" lakh":"₹"+p.price+" crore"}</b><br>Joined squad: ${p.how==="Retained"?"retained":p.how==="Trade"?"traded in":"bought at the 2027 auction"}<br>
- Career stats: <a target="_blank" rel="noopener" href="${search("Cricbuzz profile")}">Cricbuzz ↗</a> · <a target="_blank" rel="noopener" href="${search("Cricinfo profile")}">Cricinfo ↗</a></div>
- <h2>Recent form</h2><div class="card">${(FORM[p.id]||[]).map(f=>`<div><b>${esc(f.line)}</b> <span class="sm dim">${f.kind} · ${esc(f.match)}</span></div>`).join("")||"Fills in as matches are tracked."}</div>
- <h2>Tracked matches</h2>${list(M.filter(m=>m.players.includes(p.name)),"No fixture listed yet.")}`;
+ app.innerHTML=`<a class="btn" href="#players">← ${t("Players")}</a><div class="hero"><h1>${p.name}</h1><p>${t(p.role)} · ${t(p.country)}</p><button class="btn p" id="f">${follow.has(p.name)?"★ "+t("Following"):"☆ "+t("Follow")}</button></div>
+ <div class="card"> ${t("Price")}: <b>${p.price<1?"₹"+Math.round(p.price*100)+" "+t("lakh"):"₹"+p.price+" "+t("crore")}</b><br>${t("Joined squad")}: ${t(p.how==="Retained"?"retained":p.how==="Trade"?"traded in":"bought at the 2027 auction")}<br>
+ ${t("Career stats")}: <a target="_blank" rel="noopener" href="${search("Cricbuzz profile")}">Cricbuzz ↗</a> · <a target="_blank" rel="noopener" href="${search("Cricinfo profile")}">Cricinfo ↗</a></div>
+ <h2>${t("Recent form")}</h2><div class="card">${(FORM[p.id]||[]).map(f=>`<div><b>${esc(f.line)}</b> <span class="sm dim">${f.kind} · ${esc(f.match)}</span></div>`).join("")||t("Fills in as matches are tracked.")}</div>
+ <h2>${t("Tracked matches")}</h2>${list(M.filter(m=>m.players.includes(p.name)),"No fixture listed yet.")}`;
  $("#f").onclick=()=>{toggle(p.name);player(p)};
 }
 function toggle(n){follow.has(n)?follow.delete(n):follow.add(n);store.set("srh-follow",[...follow])}
 function matches(){
- app.innerHTML=`<h1>Matches</h1><p class="dim">Fixtures featuring Sunrisers players. Squad listing does not guarantee a place in the XI.</p><div>${["Completed","Live","Today","Upcoming","All"].map(t=>`<button class="btn" data-t="${t}" aria-pressed="${t===tab}">${t}</button>`).join("")}</div>
- <select id="who" aria-label="Player"><option value="">All players</option>${P.map(p=>`<option>${p.name}</option>`).join("")}</select>
- <select id="type" aria-label="Series type"><option value="">All series</option><option value="test">Test</option><option value="odi">One-day</option><option value="t20">T20</option></select><div id="ml"></div>`;
+ app.innerHTML=`<h1>${t("Matches")}</h1><p class="dim">${t("Fixtures featuring Sunrisers players. Squad listing does not guarantee a place in the XI.")}</p><div>${["Completed","Live","Today","Upcoming","All"].map(x=>`<button class="btn" data-t="${x}" aria-pressed="${x===tab}">${t(x)}</button>`).join("")}</div>
+ <select id="who" aria-label="Player"><option value="">${t("All players")}</option>${P.map(p=>`<option>${p.name}</option>`).join("")}</select>
+ <select id="type" aria-label="Series type"><option value="">${t("All series")}</option><option value="test">${t("Test")}</option><option value="odi">${t("One-day")}</option><option value="t20">T20</option></select><div id="ml"></div>`;
  $("#who").value=who;$("#type").value=type;
  const a=M.filter(m=>(!who||m.players.includes(who))&&(!type||m.type===type)&&(tab==="All"||(tab==="Today"?m.start.toDateString()===new Date().toDateString():status(m)===tab)));
- $("#ml").innerHTML=`<p class="sm dim">${a.length} matches</p>`+list(tab==="Completed"?a.reverse():a,"No matches here.");
+ $("#ml").innerHTML=`<p class="sm dim">${a.length} ${t("matches")}</p>`+list(tab==="Completed"?a.reverse():a,"No matches here.");
  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;matches()});
  $("#who").onchange=e=>{who=e.target.value;matches()};$("#type").onchange=e=>{type=e.target.value;matches()};
 }
 function following(){
  const mine=M.filter(m=>status(m)!=="Completed"&&m.players.some(n=>follow.has(n)));
- const sub=(t,label)=>`<div class="card"><b>${esc(label)}</b><div class="sm">Topic: <code>${esc(t)}</code> · <a href="https://ntfy.sh/${encodeURIComponent(t)}" target="_blank" rel="noopener">Open ↗</a></div></div>`;
- app.innerHTML=`<h1>Alerts</h1><p class="dim">Alerts arrive through the free ntfy app. Install it, tap +, and enter a topic below. They can be well over 15 minutes late.</p>
- ${TOPIC?sub(TOPIC+"-all","Whole squad")+P.filter(p=>follow.has(p.name)).map(p=>sub(TOPIC+"-p"+p.id,p.name)).join(""):`<div class="card">Alerts are not set up yet.</div>`}
- <p class="sm dim">Open a player and tap Follow to list that player's own topic here.</p>
- <h2>Followed players' matches</h2>${list(mine,"None listed.")}`;
+ const sub=(id,label)=>`<div class="card"><b>${esc(label)}</b><div class="sm">${t("Topic")}: <code>${esc(id)}</code> · <a href="https://ntfy.sh/${encodeURIComponent(id)}" target="_blank" rel="noopener">${t("Open")} ↗</a></div></div>`;
+ app.innerHTML=`<h1>${t("Alerts")}</h1><p class="dim">${t("Alerts arrive through the free ntfy app. Install it, tap +, and enter a topic below. They can be well over 15 minutes late.")}</p>
+ ${TOPIC?sub(TOPIC+"-all",t("Whole squad"))+P.filter(p=>follow.has(p.name)).map(p=>sub(TOPIC+"-p"+p.id,p.name)).join(""):`<div class="card">${t("Alerts are not set up yet.")}</div>`}
+ <p class="sm dim">${t("Open a player and tap Follow to list that player's own topic here.")}</p>
+ <h2>${t("Followed players' matches")}</h2>${list(mine,"None listed.")}`;
 }
 function route(){
  const h=location.hash.slice(1)||"home",m=h.match(/^player-(\d+)$/);
@@ -111,9 +121,10 @@ function route(){
  scrollTo(0,0);
 }
 const theme=store.get("srh-theme",null);if(theme)document.documentElement.dataset.theme=theme;
+$("#lang").onclick=()=>{lang=lang==="te"?"en":"te";try{localStorage.setItem("srh-lang",lang)}catch{}chrome();route()};
 $("#theme").onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark";store.set("srh-theme",r.dataset.theme)};
-addEventListener("hashchange",route);
-load().then(route,()=>app.textContent="Couldn't load data. Try again shortly.");
+chrome();addEventListener("hashchange",route);
+load().then(route,()=>app.textContent=t("Couldn't load data. Try again shortly."));
 setInterval(()=>load().then(()=>{if(!/^(INPUT|SELECT)$/.test(document.activeElement.tagName)){const y=scrollY;route();scrollTo(0,y)}},()=>{}),60000);
 </script>
 </body>
