@@ -42,7 +42,7 @@ try {
     }).listen(4601);
     const b = await chromium.launch(), p = await b.newPage(), errors = [];
     p.on('pageerror', e => errors.push(e.message));
-    for (const h of ['home', 'players', 'matches', 'player-14', 'following']) { await p.goto('http://localhost:4601/repo/#' + h); await p.reload(); await p.waitForSelector('#app h1'); }
+    for (const h of ['home', 'players', 'index', 'matches', 'player-14', 'following']) { await p.goto('http://localhost:4601/repo/#' + h); await p.reload(); await p.waitForSelector('#app h1'); }
     await p.waitForSelector('text=srh-test-all');
     assert.deepEqual(errors, []); console.log('pages render'); await b.close(); files.close();
   }
