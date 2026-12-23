@@ -46,7 +46,7 @@ async function load(){
 }
 const $=s=>document.querySelector(s),app=$("#app");
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let follow=new Set(store.get("srh-follow",[])),tab="Upcoming",who="",type="",q="",role="",origin="";
+let follow=new Set(store.get("srh-follow",[])),tab="Completed",who="",type="",q="",role="",origin="";
 const status=m=>m.ended?"Completed":m.started?"Live":"Upcoming";
 const when=d=>d.toLocaleString([],{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
 const pid=n=>P.find(p=>p.name===n).id;
@@ -62,8 +62,8 @@ const list=(a,empty)=>a.length?a.map(card).join(""):`<div class="card dim">${emp
 function home(){
  const live=M.filter(m=>status(m)==="Live"),next=M.filter(m=>status(m)==="Upcoming");
  app.innerHTML=`<div class="hero"><h1>Every Sunriser. Every match they play.</h1><p>The IPL 2027 squad across international, franchise and domestic cricket.</p><a class="btn p" href="#players">Browse players</a><a class="btn" href="#matches">See matches</a></div>
- <h2>${live.length?"Scheduled right now":"Next up"}</h2>${list(live.length?live:next.slice(0,2),"No fixtures listed yet.")}
  <h2>Recent results</h2>${list(M.filter(m=>m.ended).reverse().slice(0,5),"None yet.")}
+ <h2>${live.length?"Scheduled right now":"Next up"}</h2>${list(live.length?live:next.slice(0,2),"No fixtures listed yet.")}
  <h2>The squad <span class="tag">25</span></h2><div class="grid">${[...P].sort((a,b)=>(FORM[b.id]?.[0]?.at||0)-(FORM[a.id]?.[0]?.at||0)).slice(0,6).map(pcard).join("")}</div><a class="btn" href="#players">See all players</a>`;
 }
 function players(){
@@ -86,7 +86,7 @@ function player(p){
 }
 function toggle(n){follow.has(n)?follow.delete(n):follow.add(n);store.set("srh-follow",[...follow])}
 function matches(){
- app.innerHTML=`<h1>Matches</h1><p class="dim">Fixtures featuring Sunrisers players. Squad listing does not guarantee a place in the XI.</p><div>${["Live","Today","Upcoming","Completed","All"].map(t=>`<button class="btn" data-t="${t}" aria-pressed="${t===tab}">${t}</button>`).join("")}</div>
+ app.innerHTML=`<h1>Matches</h1><p class="dim">Fixtures featuring Sunrisers players. Squad listing does not guarantee a place in the XI.</p><div>${["Completed","Live","Today","Upcoming","All"].map(t=>`<button class="btn" data-t="${t}" aria-pressed="${t===tab}">${t}</button>`).join("")}</div>
  <select id="who" aria-label="Player"><option value="">All players</option>${P.map(p=>`<option>${p.name}</option>`).join("")}</select>
  <select id="type" aria-label="Series type"><option value="">All series</option><option value="test">Test</option><option value="odi">One-day</option><option value="t20">T20</option></select><div id="ml"></div>`;
  $("#who").value=who;$("#type").value=type;
